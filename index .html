@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy New Year Vidya</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: radial-gradient(circle at top, #1a002a, #000);
+    color: white;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* Hero */
+.hero {
+    margin-top: 60px;
+}
+.hero h1 {
+    font-size: 48px;
+    color: #ffd1dc;
+    text-shadow: 0 0 20px pink, 0 0 40px hotpink;
+    animation: glow 3s infinite;
+}
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+@keyframes glow {
+    0%,100% { text-shadow: 0 0 20px pink; }
+    50% { text-shadow: 0 0 40px gold; }
+}
+
+/* Gifts */
+.gifts {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+.gift {
+    width: 120px;
+    height: 120px;
+    background: linear-gradient(135deg, #ff4d6d, #ff99ac);
+    border-radius: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,105,180,0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: transform 0.3s;
+}
+.gift:hover {
+    transform: scale(1.1);
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    align-items: center;
+    justify-content: center;
+}
+.modal-content {
+    background: #140018;
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 350px;
+    box-shadow: 0 0 30px pink;
+}
+input {
+    padding: 10px;
+    width: 80%;
+    border-radius: 10px;
+    border: none;
+    margin-top: 10px;
+}
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: hotpink;
+    color: white;
+    cursor: pointer;
+}
+
+/* Fireworks glow */
+.fireworks {
+    animation: flash 1s infinite;
+}
+@keyframes flash {
+    0% { text-shadow: 0 0 10px gold; }
+    50% { text-shadow: 0 0 40px gold; }
+    100% { text-shadow: 0 0 10px gold; }
+}
+
+/* Final Fireworks Message */
+#finalMessage {
+    display: none;
+    font-size: 50px;
+    color: gold;
+    text-shadow: 0 0 20px #fff, 0 0 40px #ff0, 0 0 60px #f0f, 0 0 80px #f0f0;
+    margin-top: 50px;
+    animation: glow 2s infinite;
+}
+
+/* Confetti */
+.confetti-piece {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background-color: gold;
+    opacity: 0.8;
+    top: -10px;
+    pointer-events: none;
+    animation: fall 3s linear infinite;
+    border-radius: 50%;
+}
+@keyframes fall {
+    to { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* QR Code */
+.qr-container {
+    margin: 30px auto;
+    max-width: 150px;
+}
+.qr-container img {
+    width: 100%;
+    border-radius: 15px;
+    box-shadow: 0 0 20px pink;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Piano Music -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="hero">
+    <h1>Happy New Year <span class="fireworks">Vidya ✨</span></h1>
+    <p>This year… and every year… it’s you ❤️</p>
+</div>
+
+<div class="gifts">
+    <div class="gift" onclick="openGift(1)">🎁 Gift 1</div>
+    <div class="gift" onclick="openGift(2)">🎁 Gift 2</div>
+    <div class="gift" onclick="openGift(3)">🎁 Gift 3</div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+</div>
+
+<!-- Final Fireworks Message -->
+<div id="finalMessage">🎆 Welcome to 2026 🎆</div>
+
+<!-- QR Code Section -->
+<div class="qr-container">
+    <p>Scan this QR to open the website anywhere 💖</p>
+    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://yourwebsite.com" alt="QR Code">
+</div>
+
+<script>
+// Gift interactions
+function openGift(num) {
+    const modal = document.getElementById("modal");
+    const content = document.getElementById("modalContent");
+    modal.style.display = "flex";
+
+    if (num === 1) {
+        content.innerHTML = `<h2>🎆 Surprise!</h2><p>You make my world bloom, Vidya 🌸</p><button onclick="startGame()">Play a Game?</button>`;
+    }
+    if (num === 2) {
+        content.innerHTML = `<h2>💐 For You</h2><p>Every flower reminds me of you, Vidya ❤️</p><button onclick="startGame()">Play a Game?</button>`;
+    }
+    if (num === 3) {
+        content.innerHTML = `<h2>💖 Puzzle</h2><p>Who is your boyfriend?</p><input id="answer" placeholder="Type here"><br><button onclick="checkPuzzle()">Submit</button>`;
+    }
+}
+
+// Puzzle for Gift 3
+function checkPuzzle() {
+    const ans = document.getElementById("answer").value.toLowerCase();
+    const content = document.getElementById("modalContent");
+    if(ans === "dev") {
+        content.innerHTML = `<h2>Correct ❤️ It’s Dev… forever 🎆</h2><button onclick="startGame()">Play a Game?</button>`;
+    } else {
+        content.innerHTML = `<h2>Try again… you already know 😉</h2><button onclick="startGame()">Play a Game?</button>`;
+    }
+}
+
+// Start quiz after "Play a Game?"
+function startGame() {
+    const content = document.getElementById("modalContent");
+    content.innerHTML = `
+        <h2>🎮 Quiz Time!</h2>
+        <p>1. Where did you meet Dev?</p>
+        <input id="q1" placeholder="Type here"><br><br>
+        <p>2. What made this year special?</p>
+        <input id="q2" placeholder="Type here"><br>
+        <button onclick="showLetter()">Submit Answers</button>
+    `;
+}
+
+// Show romantic letter
+function showLetter() {
+    const content = document.getElementById("modalContent");
+    content.innerHTML = `
+        <h2 class="fireworks">💌 To My Dearest Vidya</h2>
+        <p style="font-size:18px; line-height:1.5; color:#ffd1dc;">
+        You’re the best, Vidya…<br>
+        Every moment with you makes my heart glow.<br>
+        This year, every smile, every laugh, every memory…<br>
+        It’s all because of you ❤️<br>
+        Forever yours, Dev 🎆
+        </p>
+        <button onclick="showFinalFireworks()">See 2026 Surprise 🎇</button>
+    `;
+}
+
+// Final fireworks with confetti
+function showFinalFireworks() {
+    document.getElementById("modal").style.display = "none";
+    const finalMsg = document.getElementById("finalMessage");
+    finalMsg.style.display = "block";
+
+    // Generate confetti
+    for(let i=0;i<100;i++){
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti-piece");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+        confetti.style.animationDuration = 2 + Math.random()*3 + "s";
+        document.body.appendChild(confetti);
+        setTimeout(()=>{ confetti.remove(); },5000);
+    }
+}
+
+document.getElementById("modal").onclick = function(e) {
+    if (e.target.id === "modal") {
+        this.style.display = "none";
+    }
+};
+</script>
+
+</body>
+</html>
